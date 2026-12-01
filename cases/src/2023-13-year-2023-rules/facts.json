@@ -1,0 +1,38 @@
+{
+ "tax_year": 2023,
+ "salary": [
+  {
+   "amount": 640000,
+   "tax_withheld": 188092
+  },
+  {
+   "amount": 22000,
+   "tax_withheld": 10340
+  }
+ ],
+ "capital": [
+  {
+   "kind": "capital_gain",
+   "amount": 90000,
+   "tax_withheld_il": 22500
+  },
+  {
+   "kind": "dividend_25",
+   "amount": 2920,
+   "foreign": true,
+   "foreign_tax_paid": 730
+  },
+  {
+   "kind": "capital_gain",
+   "amount": 4000,
+   "foreign": true
+  }
+ ],
+ "credit_points": 2.25,
+ "salary_deductions": [],
+ "pension_employee_deposits": 27000,
+ "insured_income": 450000,
+ "life_insurance_premiums": 0,
+ "donations": 0,
+ "carryforward_loss_in": 0
+}

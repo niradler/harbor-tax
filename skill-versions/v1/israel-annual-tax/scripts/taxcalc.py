@@ -1,0 +1,136 @@
+import argparse
+import json
+import sys
+from pathlib import Path
+
+YEARS = {
+    2023: dict(
+        brackets=[(81480, .10), (116760, .14), (187440, .20), (260520, .31), (542160, .35), (698280, .47), (None, .47)],
+        surtax_threshold=698280, capital_surtax=0.0, point=2820, pension_ceiling=112800, donation_min=200,
+    ),
+    2024: dict(
+        brackets=[(84120, .10), (120720, .14), (193800, .20), (269280, .31), (560280, .35), (721560, .47), (None, .47)],
+        surtax_threshold=721560, capital_surtax=0.0, point=2904, pension_ceiling=116400, donation_min=207,
+    ),
+    2025: dict(
+        brackets=[(84120, .10), (120720, .14), (193800, .20), (269280, .31), (560280, .35), (721560, .47), (None, .47)],
+        surtax_threshold=721560, capital_surtax=0.02, point=2904, pension_ceiling=116400, donation_min=207,
+    ),
+}
+
+CAPITAL_RATES = {"interest_15": .15, "interest_25": .25, "dividend_25": .25, "dividend_30": .30, "capital_gain": .25}
+LOSS_OFFSETTABLE = ("dividend_25", "interest_25")
+
+
+def progressive(income, brackets):
+    tax, low = 0.0, 0
+    for high, rate in brackets:
+        top = income if high is None else min(income, high)
+        if top > low:
+            tax += (top - low) * rate
+        if high is None or income <= high:
+            break
+        low = high
+    return tax
+
+
+def net_capital(items, carryforward_in):
+    gains = sum(i["amount"] for i in items if i["kind"] == "capital_gain")
+    losses = sum(i["amount"] for i in items if i["kind"] == "capital_loss")
+    other = {k: sum(i["amount"] for i in items if i["kind"] == k) for k in CAPITAL_RATES if k != "capital_gain"}
+    net_gain = gains - losses
+    leftover_current = max(0.0, -net_gain)
+    net_gain = max(0.0, net_gain)
+    used_cf = min(carryforward_in, net_gain)
+    net_gain -= used_cf
+    for k in LOSS_OFFSETTABLE:
+        take = min(leftover_current, other[k])
+        other[k] -= take
+        leftover_current -= take
+    buckets = {**other, "capital_gain": net_gain}
+    carryforward_out = leftover_current + (carryforward_in - used_cf)
+    return buckets, carryforward_out
+
+
+def compute(f):
+    y = YEARS[f["tax_year"]]
+    salary = sum(s["amount"] for s in f.get("salary", []))
+    caps = f.get("capital", [])
+    buckets, cf_out = net_capital(caps, f.get("carryforward_loss_in", 0))
+    capital_total = sum(buckets.values())
+    total = salary + capital_total
+
+    regular = progressive(salary, y["brackets"])
+    special = sum(buckets[k] * CAPITAL_RATES[k] for k in buckets)
+    surtax = max(0.0, total - y["surtax_threshold"]) * 0.03
+    surtax += max(0.0, capital_total - y["surtax_threshold"]) * y["capital_surtax"]
+    gross = regular + special + surtax
+
+    points = f.get("credit_points", 2.25) * y["point"]
+    life = f.get("life_insurance_premiums", 0) * 0.25
+    pension_base = min(f.get("pension_employee_deposits", 0), 0.07 * min(f.get("insured_income", 0), y["pension_ceiling"]))
+    pension = pension_base * 0.35
+    donations = f.get("donations", 0)
+    donation = 0.35 * min(donations, 0.30 * total) if donations >= y["donation_min"] else 0.0
+    credits = points + life + pension + donation
+    tax_due = max(0.0, gross - credits)
+
+    foreign = [i for i in caps if i.get("foreign")]
+    ftc = min(sum(i.get("foreign_tax_paid", 0) for i in foreign),
+              sum(i["amount"] * CAPITAL_RATES.get(i["kind"], 0) for i in foreign))
+    withheld = sum(s.get("tax_withheld", 0) for s in f.get("salary", []))
+    withheld += sum(i.get("tax_withheld_il", 0) for i in caps)
+    payments = withheld + ftc + f.get("advance_payments", 0)
+
+    r = round
+    return {
+        "tax_year": f["tax_year"],
+        "salary_income": r(salary),
+        "capital_income_total": r(capital_total),
+        "total_income": r(total),
+        "regular_rate_tax": r(regular),
+        "special_rate_tax": r(special),
+        "surtax": r(surtax),
+        "gross_tax": r(gross),
+        "credits_total": r(credits),
+        "tax_due": r(tax_due),
+        "payments_total": r(payments),
+        "balance": r(tax_due) - r(payments),
+        "carryforward_loss_out": r(cf_out),
+        "credit_breakdown": {"points": r(points), "life_insurance": r(life), "pension": r(pension), "donations": r(donation)},
+    }
+
+
+def real_checks():
+    path = Path(__file__).resolve().parents[3] / "private" / "real_checks.json"
+    return json.loads(path.read_text()) if path.exists() else []
+
+
+def self_check():
+    checks = real_checks()
+    for facts, expected in checks:
+        got = compute(facts)
+        for k, v in expected.items():
+            assert abs(got[k] - v) <= 2, (facts["tax_year"], k, got[k], v)
+    b, cf = net_capital([{"kind": "capital_gain", "amount": 1000}, {"kind": "capital_loss", "amount": 3000},
+                         {"kind": "dividend_25", "amount": 500}], 0)
+    assert b["capital_gain"] == 0 and b["dividend_25"] == 0 and cf == 1500
+    b, cf = net_capital([{"kind": "capital_gain", "amount": 1000}, {"kind": "dividend_25", "amount": 500}], 4000)
+    assert b["capital_gain"] == 0 and b["dividend_25"] == 500 and cf == 3000
+    big = compute({"tax_year": 2025, "capital": [{"kind": "capital_gain", "amount": 1000000}]})
+    assert big["surtax"] == round((1000000 - 721560) * 0.05)
+    print(f"taxcalc self-check ok ({len(checks)} real assessments reproduced)")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description="Israeli individual annual tax assessment from normalized facts JSON")
+    p.add_argument("facts", nargs="?", help="facts.json path (omit with --self-check)")
+    p.add_argument("--self-check", action="store_true")
+    a = p.parse_args()
+    if a.self_check:
+        self_check()
+    elif a.facts:
+        json.dump(compute(json.load(open(a.facts))), sys.stdout, indent=1, ensure_ascii=False)
+        print()
+    else:
+        p.error("facts path required")

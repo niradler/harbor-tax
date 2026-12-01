@@ -1,0 +1,14 @@
+{
+ "tax_year": 2024,
+ "salary_income": 600000,
+ "capital_income_total": 400000,
+ "total_income": 1000000,
+ "regular_rate_tax": 172069,
+ "special_rate_tax": 100000,
+ "surtax": 8353,
+ "gross_tax": 280422,
+ "credits_total": 9386,
+ "tax_due": 271037,
+ "payments_total": 265535,
+ "balance": 5502
+}

@@ -1,0 +1,14 @@
+{
+ "tax_year": 2023,
+ "salary_income": 662000,
+ "capital_income_total": 96920,
+ "total_income": 758920,
+ "regular_rate_tax": 204777,
+ "special_rate_tax": 24230,
+ "surtax": 1819,
+ "gross_tax": 230826,
+ "credits_total": 9109,
+ "tax_due": 221717,
+ "payments_total": 221662,
+ "balance": 55
+}

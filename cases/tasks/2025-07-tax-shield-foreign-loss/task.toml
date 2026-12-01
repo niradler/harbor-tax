@@ -1,0 +1,18 @@
+schema_version = "1.4"
+
+[task]
+name = "harbor-tax/2025-07-tax-shield-foreign-loss"
+version = "1.0.0"
+description = "Israeli annual tax return 2025: compute the expected assessment"
+keywords = ["tax", "israel", "1301"]
+
+[verifier]
+timeout_sec = 120.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0

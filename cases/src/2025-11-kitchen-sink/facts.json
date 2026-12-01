@@ -1,0 +1,52 @@
+{
+ "tax_year": 2025,
+ "salary": [
+  {
+   "amount": 520000,
+   "tax_withheld": 166757
+  },
+  {
+   "amount": 260000,
+   "tax_withheld": 83378
+  },
+  {
+   "amount": 64000,
+   "tax_withheld": 30080
+  }
+ ],
+ "capital": [
+  {
+   "kind": "capital_gain",
+   "amount": 410000,
+   "tax_withheld_il": 102500
+  },
+  {
+   "kind": "capital_gain",
+   "amount": 25000,
+   "tax_withheld_il": 6250
+  },
+  {
+   "kind": "interest_15",
+   "amount": 1800,
+   "tax_withheld_il": 270
+  },
+  {
+   "kind": "dividend_25",
+   "amount": 11315,
+   "foreign": true,
+   "foreign_tax_paid": 2829
+  },
+  {
+   "kind": "capital_loss",
+   "amount": 18000,
+   "foreign": true
+  }
+ ],
+ "credit_points": 2.25,
+ "salary_deductions": [],
+ "pension_employee_deposits": 36000,
+ "insured_income": 590000,
+ "life_insurance_premiums": 1300,
+ "donations": 4000,
+ "carryforward_loss_in": 9000
+}

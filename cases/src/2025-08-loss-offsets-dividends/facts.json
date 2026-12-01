@@ -1,0 +1,28 @@
+{
+ "tax_year": 2025,
+ "salary": [
+  {
+   "amount": 360000,
+   "tax_withheld": 76769
+  }
+ ],
+ "capital": [
+  {
+   "kind": "dividend_25",
+   "amount": 12000,
+   "tax_withheld_il": 3000
+  },
+  {
+   "kind": "capital_loss",
+   "amount": 30000,
+   "foreign": true
+  }
+ ],
+ "credit_points": 2.25,
+ "salary_deductions": [],
+ "pension_employee_deposits": 19000,
+ "insured_income": 300000,
+ "life_insurance_premiums": 0,
+ "donations": 0,
+ "carryforward_loss_in": 0
+}

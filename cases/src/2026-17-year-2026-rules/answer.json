@@ -1,0 +1,14 @@
+{
+ "tax_year": 2026,
+ "salary_income": 678700,
+ "capital_income_total": 162900,
+ "total_income": 841600,
+ "regular_rate_tax": 204019,
+ "special_rate_tax": 40635,
+ "surtax": 3601,
+ "gross_tax": 248256,
+ "credits_total": 9386,
+ "tax_due": 238870,
+ "payments_total": 238731,
+ "balance": 139
+}

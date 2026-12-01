@@ -1,0 +1,11 @@
+Tax/
+pass.txt
+private/
+jobs/
+.env
+.DS_Store
+__pycache__/
+.claude/
+.agents/
+skills-lock.json
+results/*.log

@@ -1,0 +1,38 @@
+{
+ "tax_year": 2024,
+ "salary": [
+  {
+   "amount": 554000,
+   "tax_withheld": 144669
+  }
+ ],
+ "capital": [
+  {
+   "kind": "capital_gain",
+   "amount": 31000,
+   "tax_withheld_il": 7750
+  },
+  {
+   "kind": "dividend_25",
+   "amount": 3285,
+   "foreign": true,
+   "foreign_tax_paid": 821
+  },
+  {
+   "kind": "capital_loss",
+   "amount": 2500,
+   "foreign": true
+  }
+ ],
+ "credit_points": 2.25,
+ "salary_deductions": [
+  {
+   "amount": 1200
+  }
+ ],
+ "pension_employee_deposits": 25500,
+ "insured_income": 400000,
+ "life_insurance_premiums": 0,
+ "donations": 0,
+ "carryforward_loss_in": 0
+}

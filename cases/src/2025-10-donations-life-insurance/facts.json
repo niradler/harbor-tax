@@ -1,0 +1,17 @@
+{
+ "tax_year": 2025,
+ "salary": [
+  {
+   "amount": 520000,
+   "tax_withheld": 132769
+  }
+ ],
+ "capital": [],
+ "credit_points": 2.25,
+ "salary_deductions": [],
+ "pension_employee_deposits": 27000,
+ "insured_income": 420000,
+ "life_insurance_premiums": 2400,
+ "donations": 8650,
+ "carryforward_loss_in": 0
+}

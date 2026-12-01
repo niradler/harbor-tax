@@ -1,0 +1,11 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Period,January 1 2025 - December 31 2025
+Statement,Data,BrokerName,Interactive Brokers LLC
+Account Information,Data,Base Currency,USD
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2025-06-30,VTI Cash Dividend (Ordinary Dividend),3100.00
+Withholding Tax,Header,Currency,Date,Description,Amount
+Withholding Tax,Data,USD,2025-06-30,VTI US Tax,-775.00
+Realized & Unrealized Performance Summary,Header,Asset Category,Symbol,Realized Total USD,Realized Total ILS (BOI rate at trade dates)
+Realized & Unrealized Performance Summary,Data,Stocks,QQQ,-4931.51,-18000
+Notes,Data,Note,No tax was withheld in Israel on this account. W-8BEN on file (treaty rate 25% on dividends).

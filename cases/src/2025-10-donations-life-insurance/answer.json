@@ -1,0 +1,14 @@
+{
+ "tax_year": 2025,
+ "salary_income": 520000,
+ "capital_income_total": 0,
+ "total_income": 520000,
+ "regular_rate_tax": 139303,
+ "special_rate_tax": 0,
+ "surtax": 0,
+ "gross_tax": 139303,
+ "credits_total": 13013,
+ "tax_due": 126289,
+ "payments_total": 132769,
+ "balance": -6480
+}

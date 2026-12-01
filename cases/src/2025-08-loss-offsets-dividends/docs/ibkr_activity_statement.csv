@@ -1,0 +1,7 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Period,January 1 2025 - December 31 2025
+Statement,Data,BrokerName,Interactive Brokers LLC
+Account Information,Data,Base Currency,USD
+Realized & Unrealized Performance Summary,Header,Asset Category,Symbol,Realized Total USD,Realized Total ILS (BOI rate at trade dates)
+Realized & Unrealized Performance Summary,Data,Stocks,QQQ,-8219.18,-30000
+Notes,Data,Note,No tax was withheld in Israel on this account. W-8BEN on file (treaty rate 25% on dividends).
